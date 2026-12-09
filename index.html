@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukul Sharma — Designer, Editor & Developer</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f4f4f6;
+            --bg-card: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --accent: #ea580c;
+            --accent-soft: #fff7ed;
+            --border-subtle: rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            scroll-behavior: smooth;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar par click karne par exact top margin */
+        section, #home, #about, #skills, #work, #journey, #contact {
+            scroll-margin-top: 100px;
+        }
+
+        /* HAR SECTION KE BEECH MEIN BADA KHULA GAP (Taaki kuch bhi mixed na dikhe) */
+        .spaced-section {
+            padding-top: 90px;
+            padding-bottom: 90px;
+            margin-top: 80px;
+            margin-bottom: 80px;
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .serif-italic {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent);
+        }
+
+        /* Solid Frosted Floating Pill Navbar */
+        .floating-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.09);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            border-radius: 50px;
+            padding: 10px 24px;
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .floating-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+        }
+
+        .floating-nav a:hover {
+            color: var(--text-dark);
+            background: var(--bg-page);
+        }
+
+        .floating-nav a.active {
+            color: #fff;
+            background: var(--text-dark);
+        }
+
+        /* Theme Color Switcher Dots */
+        .theme-dots {
+            display: flex;
+            gap: 7px;
+            padding-left: 14px;
+            border-left: 1px solid #e5e7eb;
+        }
+        .dot-btn {
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #cbd5e1;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .dot-btn:hover { transform: scale(1.25); }
+
+        /* Bento Cards */
+        .bento-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 38px;
+            height: 100%;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.07);
+        }
+
+        /* Hero Wrapper */
+        .hero-wrapper {
+            padding-top: 120px;
+            padding-bottom: 60px;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            max-height: 440px;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+
+        /* Buttons */
+        .btn-primary-clean {
+            background: var(--text-dark);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            transition: all 0.25s ease;
+        }
+        .btn-primary-clean:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary-clean {
+            background: var(--bg-page);
+            color: var(--text-dark);
+            padding: 13px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+        .btn-secondary-clean:hover {
+            background: #e5e7eb;
+            color: var(--text-dark);
+        }
+
+        /* Social Circles */
+        .social-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--bg-page);
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.15rem;
+            transition: all 0.25s ease;
+        }
+        .social-circle:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Project Cards */
+        .project-cover {
+            width: 100%;
+            height: 200px;
+            border-radius: 18px;
+            object-fit: cover;
+            margin-bottom: 18px;
+            background: #f3f4f6;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 200px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        .bento-card:hover .video-placeholder {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .filter-tab {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: 0.2s;
+        }
+        .filter-tab.active {
+            background: var(--text-dark);
+            color: #fff;
+        }
+
+        /* Form Styling */
+        .clean-input {
+            background: var(--bg-page);
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-weight: 500;
+        }
+        .clean-input:focus {
+            background: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-soft);
+        }
+
+        @media (max-width: 768px) {
+            .floating-nav {
+                width: 94%;
+                justify-content: space-between;
+                padding: 8px 14px;
+                gap: 6px;
+            }
+            .floating-nav a { font-size: 0.78rem; padding: 4px 7px; }
+            .theme-dots { padding-left: 8px; gap: 5px; }
+            .spaced-section { padding-top: 60px; padding-bottom: 60px; margin-top: 40px; margin-bottom: 40px; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Pill Navbar -->
+    <nav class="floating-nav">
+        <a href="#home" class="fw-bold text-dark bg-transparent">Mukul.</a>
+        <a href="#about" class="nav-item-link">About</a>
+        <a href="#skills" class="nav-item-link">Skills</a>
+        <a href="#work" class="nav-item-link">Work</a>
+        <a href="#journey" class="nav-item-link">Journey</a>
+        <a href="#contact" class="nav-item-link">Contact</a>
+        
+        <!-- Interactive Accent Switcher -->
+        <div class="theme-dots" title="Switch Theme Accent">
+            <span class="dot-btn" style="background:#ea580c;" onclick="setAccent('#ea580c', '#fff7ed')"></span>
+            <span class="dot-btn" style="background:#2563eb;" onclick="setAccent('#2563eb', '#eff6ff')"></span>
+            <span class="dot-btn" style="background:#059669;" onclick="setAccent('#059669', '#ecfdf5')"></span>
+            <span class="dot-btn" style="background:#111827;" onclick="setAccent('#111827', '#f3f4f6')"></span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        
+        <!-- 1. HERO SECTION -->
+        <section class="hero-wrapper" id="home">
+            <div class="row g-4 w-100">
+                <div class="col-lg-8">
+                    <div class="bento-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="pill-badge">
+                                <span class="status-dot"></span> BCA Student • Ajmer, India
+                            </div>
+                            <h1 class="hero-title mb-3">
+                                Hi, I'm Mukul Sharma.<br>
+                                I craft <span class="serif-italic">websites</span>, <span class="serif-italic">edits</span> & <span class="serif-italic">game mods</span>.
+                            </h1>
+                            <p class="text-secondary fs-5 mb-4" style="max-width: 600px;">
+                                Passionate about building clean digital interfaces with HTML, CSS & JS, alongside editing high-energy videos and animations.
+                            </p>
+                        </div>
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-4 border-top">
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="#work" class="btn-primary-clean">
+                                    See My Work <i class="fa-solid fa-arrow-down"></i>
+                                </a>
+                                <a href="#contact" class="btn-secondary-clean">
+                                    Say Hello
+                                </a>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="https://www.instagram.com/mukul_2115/" target="_blank" class="social-circle" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="https://wa.me/919460866095?text=Hello%20Mukul!" target="_blank" class="social-circle" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                                <a href="https://www.linkedin.com/in/mukul-sharma-69477239a/" target="_blank" class="social-circle" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="https://ms1575159-wq.github.io/Mukul-Sharma-profile/" target="_blank" class="social-circle" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="bento-card p-3">
+                        <img src="me1.jpg.jpeg" alt="Mukul Sharma" class="profile-photo">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION -->
+        <section class="spaced-section" id="about">
+            <div class="mb-4">
+                <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px;">01 / Introduction</small>
+                <h2 class="fw-bold mt-1">About Me</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="bento-card p-3">
+                        <img src="me2.jpg.jpeg" alt="Mukul Portrait" class="profile-photo" style="min-height: 360px;">
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="bento-card d-flex flex-column justify-content-between">
+                        <div>
+                            <h3 class="fw-bold mb-3">3+ Years of Editing & Coding Journey</h3>
+                            <p class="text-secondary fs-5">
+                                I am currently pursuing BCA at <strong>Star Infotech College, Ajmer</strong>. Over the past 3 years, I have combined my love for visual storytelling (photo & video editing) with web development.
+                            </p>
+                            <p class="text-secondary fs-5 mb-0">
+                                Beyond websites, I enjoy writing <strong>JavaScript mods for games</strong> and experimenting with frame-by-frame animations.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span class="fw-semibold fs-6"><i class="fa-solid fa-location-dot me-2" style="color: var(--accent);"></i>Ajmer, Rajasthan, India</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fs-6" id="live-clock">IST --:--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS SECTION -->
+        <section class="spaced-section" id="skills">
+            <div class="mb-4">
+                <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px;">02 / Expertise</small>
+                <h2 class="fw-bold mt-1">My Core Skills</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-brands fa-html5 fs-1 text-danger mb-3"></i>
+                        <h4 class="fw-bold">HTML5</h4>
+                        <p class="text-secondary mb-0">Structuring clean, semantic, and well-organized web pages from scratch.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-brands fa-css3-alt fs-1 text-primary mb-3"></i>
+                        <h4 class="fw-bold">CSS3 & Bootstrap</h4>
+                        <p class="text-secondary mb-0">Designing modern, responsive Bento layouts, animations, and mobile-first UI.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-brands fa-js fs-1 text-warning mb-3"></i>
+                        <h4 class="fw-bold">JavaScript</h4>
+                        <p class="text-secondary mb-0">Adding live interactivity to websites and creating custom JS game mods.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-solid fa-film fs-1 mb-3" style="color: var(--accent);"></i>
+                        <h4 class="fw-bold">Video & Photo Editing</h4>
+                        <p class="text-secondary mb-0">High-energy anime edits, beat-synced cuts, color grading, and gaming visuals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS SECTION -->
+        <section class="spaced-section" id="work">
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+                <div>
+                    <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px;">03 / Portfolio</small>
+                    <h2 class="fw-bold mt-1 mb-0">Projects & Video Edits</h2>
+                </div>
+                <div class="bg-white p-1 rounded-pill border">
+                    <button class="filter-tab active" onclick="filterItems('all', this)">All</button>
+                    <button class="filter-tab" onclick="filterItems('video', this)">Video Edits</button>
+                    <button class="filter-tab" onclick="filterItems('design', this)">Design</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-3 work-box" data-cat="design">
+                    <div class="bento-card p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <img src="work1.png" alt="Anime Edit" class="project-cover">
+                            <span class="badge bg-light text-dark border mb-2">Artwork</span>
+                            <h5 class="fw-bold">Anime Edit Showcase</h5>
+                            <p class="text-secondary small">Custom visual design & editing concept piece.</p>
+                        </div>
+                        <button class="btn-secondary-clean w-100 justify-content-center py-2 mt-2" onclick="showImage('Anime Edit Showcase', 'work1.png')">
+                            View Image <i class="fa-solid fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-md-6 col-lg-3 work-box" data-cat="video">
+                    <div class="bento-card p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="video-placeholder">
+                                <i class="fa-brands fa-youtube fa-3x text-danger mb-2"></i>
+                                <span class="fw-semibold small">YouTube Shorts</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mb-2">Edit #01</span>
+                            <h5 class="fw-bold">First Edited Project</h5>
+                            <p class="text-secondary small">Detailed transitions and beat-synced editing project.</p>
+                        </div>
+                        <a href="https://www.youtube.com/shorts/_OIIZbGYvnE" target="_blank" class="btn-secondary-clean w-100 justify-content-center py-2 mt-2">
+                            Watch Video <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col-md-6 col-lg-3 work-box" data-cat="video">
+                    <div class="bento-card p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="video-placeholder">
+                                <i class="fa-brands fa-youtube fa-3x text-danger mb-2"></i>
+                                <span class="fw-semibold small">YouTube Shorts</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mb-2">Edit #02</span>
+                            <h5 class="fw-bold">Second Edited Short</h5>
+                            <p class="text-secondary small">Clean pacing, smooth cuts, and crisp visual timing.</p>
+                        </div>
+                        <a href="https://www.youtube.com/shorts/Gw7SP8VUEgk" target="_blank" class="btn-secondary-clean w-100 justify-content-center py-2 mt-2">
+                            Watch Short <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="col-md-6 col-lg-3 work-box" data-cat="video">
+                    <div class="bento-card p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="video-placeholder">
+                                <i class="fa-brands fa-youtube fa-3x text-danger mb-2"></i>
+                                <span class="fw-semibold small">YouTube Shorts</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mb-2">Edit #03</span>
+                            <h5 class="fw-bold">Third Edited Short</h5>
+                            <p class="text-secondary small">Minimalist short edit crafted with rhythm and flow.</p>
+                        </div>
+                        <a href="https://www.youtube.com/shorts/yKWigZlZhlM " target="_blank" class="btn-secondary-clean w-100 justify-content-center py-2 mt-2">
+                            Watch Short <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+             <!-- Project 5 -->
+                <div class="col-md-6 col-lg-3 work-box" data-cat="video">
+                    <div class="bento-card p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="video-placeholder">
+                                <i class="fa-brands fa-youtube fa-3x text-danger mb-2"></i>
+                                <span class="fw-semibold small">YouTube Shorts</span>
+                            </div>
+                            <span class="badge bg-light text-dark border mb-2">Edit #04</span>
+                            <h5 class="fw-bold">Fourth Edited Short</h5>
+                            <p class="text-secondary small">Minimalist short edit crafted with rhythm and flow.</p>
+                        </div>
+                        <a href="https://www.youtube.com/shorts/B03DqqSwoe0 " target="_blank" class="btn-secondary-clean w-100 justify-content-center py-2 mt-2">
+                            Watch Short <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="spaced-section" id="journey">
+            <div class="mb-4">
+                <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px;">04 / Background</small>
+                <h2 class="fw-bold mt-1">Education & Interests</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-solid fa-school fs-2 mb-3" style="color: var(--accent);"></i>
+                        <h5 class="fw-bold">Schooling</h5>
+                        <p class="text-secondary small">Completed 10th & 12th from Gujrati English Medium School, Ajmer.</p>
+                        <a href="https://schools.org.in/ajmer/08211503304/gujrati-sr-sec-school-kuchery-road.html" target="_blank" class="fw-semibold small text-decoration-none" style="color: var(--accent);">
+                            View School <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-solid fa-graduation-cap fs-2 mb-3" style="color: var(--accent);"></i>
+                        <h5 class="fw-bold">College (BCA)</h5>
+                        <p class="text-secondary small">Star Infotech College, Gaurav Path, Ajmer, Rajasthan.</p>
+                        <a href="https://starinfotechcollege.com/" target="_blank" class="fw-semibold small text-decoration-none" style="color: var(--accent);">
+                            Visit Website <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-solid fa-gamepad fs-2 mb-3" style="color: var(--accent);"></i>
+                        <h5 class="fw-bold">Gaming & Mods</h5>
+                        <p class="text-secondary small mb-0">Gaming since age 4 and developing custom JavaScript game mods.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bento-card">
+                        <i class="fa-solid fa-book-open fs-2 mb-3" style="color: var(--accent);"></i>
+                        <h5 class="fw-bold">Manga & Animation</h5>
+                        <p class="text-secondary small">Love reading manga and practicing 2D animations in free time.</p>
+                        <a href="https://mangaplus.shueisha.co.jp/" target="_blank" class="fw-semibold small text-decoration-none" style="color: var(--accent);">
+                            Read Manga <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="spaced-section" id="contact">
+            <div class="mb-4">
+                <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px;">05 / Get In Touch</small>
+                <h2 class="fw-bold mt-1">Contact Me</h2>
+            </div>
+
+            <div class="bento-card">
+                <div class="row align-items-center gy-4">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold mb-3">Let's work on your next <span class="serif-italic">creative project</span>.</h2>
+                        <p class="text-secondary mb-4">
+                            Open for freelance video/photo editing, website design, and JavaScript game modding collaborations.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="https://www.instagram.com/mukul_2115/" target="_blank" class="btn-secondary-clean">
+                                <i class="fa-brands fa-instagram"></i> Instagram
+                            </a>
+                            <a href="https://www.facebook.com/share/1BWirw2DvA/" target="_blank" class="btn-secondary-clean">
+                                <i class="fa-brands fa-facebook"></i> Facebook
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <form onsubmit="sendWhatsApp(event)">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <input type="text" id="uName" class="form-control clean-input" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-sm-6">
+                                    <select id="uService" class="form-select clean-input">
+                                        <option value="Video / Photo Editing">Video / Photo Editing</option>
+                                        <option value="Website Design">Website Design</option>
+                                        <option value="JS Game Mod">JS Game Mod</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea id="uMsg" rows="3" class="form-control clean-input" placeholder="Tell me about your project..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-primary-clean w-100 justify-content-center">
+                                        <i class="fa-brands fa-whatsapp fs-5"></i> Send Message on WhatsApp
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-5 text-muted small border-top">
+        © 2026 Mukul Sharma • Designed & Built in Ajmer, India
+    </footer>
+
+    <div class="modal fade" id="imgModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="imgModalTitle">Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0 text-center">
+                    <img id="imgModalSrc" src="" class="img-fluid rounded-3" alt="Project Preview">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function setAccent(primary, soft) {
+            document.documentElement.style.setProperty('--accent', primary);
+            document.documentElement.style.setProperty('--accent-soft', soft);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const options = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('live-clock').textContent = 'Ajmer • ' + now.toLocaleTimeString('en-IN', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function filterItems(cat, btn) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.work-box').forEach(box => {
+                box.style.display = (cat === 'all' || box.dataset.cat === cat) ? 'block' : 'none';
+            });
+        }
+
+        function showImage(title, src) {
+            document.getElementById('imgModalTitle').textContent = title;
+            document.getElementById('imgModalSrc').src = src;
+            new bootstrap.Modal(document.getElementById('imgModal')).show();
+        }
+
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('uName').value;
+            const service = document.getElementById('uService').value;
+            const msg = document.getElementById('uMsg').value;
+            const url = `https://wa.me/919460866095?text=Hi%20Mukul!%20I'm%20${encodeURIComponent(name)}.%0AInterested%20in:%20${encodeURIComponent(service)}%0AMessage:%20${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // 6. Active Navbar Highlight on Scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-item-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => {
+                const sectionTop = sec.offsetTop - 220;
+                if (window.scrollY >= sectionTop) {
+                    current = sec.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
