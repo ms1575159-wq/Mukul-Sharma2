@@ -4,12 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mukul Sharma — Designer, Editor & Developer</title>
-    
-    <!-- Bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -35,12 +31,10 @@
             overflow-x: hidden;
         }
 
-        /* Navbar par click karne par exact top margin */
         section, #home, #about, #skills, #work, #journey, #contact {
             scroll-margin-top: 100px;
         }
 
-        /* HAR SECTION KE BEECH MEIN BADA KHULA GAP (Taaki kuch bhi mixed na dikhe) */
         .spaced-section {
             padding-top: 90px;
             padding-bottom: 90px;
@@ -60,7 +54,7 @@
             color: var(--accent);
         }
 
-        /* Solid Frosted Floating Pill Navbar */
+        
         .floating-nav {
             position: fixed;
             top: 20px;
@@ -99,7 +93,6 @@
             background: var(--text-dark);
         }
 
-        /* Theme Color Switcher Dots */
         .theme-dots {
             display: flex;
             gap: 7px;
@@ -117,7 +110,6 @@
         }
         .dot-btn:hover { transform: scale(1.25); }
 
-        /* Bento Cards */
         .bento-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -133,7 +125,6 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.07);
         }
 
-        /* Hero Wrapper */
         .hero-wrapper {
             padding-top: 120px;
             padding-bottom: 60px;
@@ -215,7 +206,6 @@
             color: var(--text-dark);
         }
 
-        /* Social Circles */
         .social-circle {
             width: 46px;
             height: 46px;
@@ -326,8 +316,6 @@
 
     <!-- Main Container -->
     <main class="container">
-        
-        <!-- 1. HERO SECTION -->
         <section class="hero-wrapper" id="home">
             <div class="row g-4 w-100">
                 <div class="col-lg-8">
@@ -373,7 +361,7 @@
             </div>
         </section>
 
-        <!-- 2. ABOUT SECTION -->
+        <!-- ABOUT SECTION -->
         <section class="spaced-section" id="about">
             <div class="mb-4">
                 <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px;">01 / Introduction</small>
@@ -407,7 +395,7 @@
             </div>
         </section>
 
-        <!-- 3. SKILLS SECTION -->
+        <!-- SKILLS SECTION -->
         <section class="spaced-section" id="skills">
             <div class="mb-4">
                 <small class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px;">02 / Expertise</small>
@@ -449,7 +437,7 @@
             </div>
         </section>
 
-        <!-- 4. PROJECTS SECTION -->
+        <!--  PROJECTS SECTION -->
         <section class="spaced-section" id="work">
             <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
                 <div>
@@ -468,12 +456,12 @@
                 <div class="col-md-6 col-lg-3 work-box" data-cat="design">
                     <div class="bento-card p-3 d-flex flex-column justify-content-between">
                         <div>
-                            <img src="work1.png" alt="Anime Edit" class="project-cover">
+                            <img src="me3.png" alt="Anime Edit" class="project-cover">
                             <span class="badge bg-light text-dark border mb-2">Artwork</span>
                             <h5 class="fw-bold">Anime Edit Showcase</h5>
                             <p class="text-secondary small">Custom visual design & editing concept piece.</p>
                         </div>
-                        <button class="btn-secondary-clean w-100 justify-content-center py-2 mt-2" onclick="showImage('Anime Edit Showcase', 'work1.png')">
+                        <button class="btn-secondary-clean w-100 justify-content-center py-2 mt-2" onclick="showImage('Anime Edit Showcase', 'me3.png')">
                             View Image <i class="fa-solid fa-expand"></i>
                         </button>
                     </div>
@@ -715,7 +703,6 @@
             window.open(url, '_blank');
         }
 
-        // 6. Active Navbar Highlight on Scroll
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-item-link');
 
